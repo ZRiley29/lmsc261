@@ -152,6 +152,7 @@ def main():
     print(f'Train {vehicle} will arrive at {station_key} at {arrival_seconds} seconds from midnight.')
     print(f'Train {vehicle} will arrive at {station_key} in {arrival_seconds - current_time} seconds.') #calculate arrival time in seconds
 
+    
 
     py5_process = multiprocessing.Process(
         target = run_py5,
@@ -165,14 +166,17 @@ def main():
     root.title('Parameters')
 
     def button_clicked():
+        nonlocal py5_process
+        
+        print('Click')
         sel_station = station_sel.get()
         sel_direction = direction_sel.get()
-        label.configure(text = 'Loading...')
+        #label.configure(text = 'Loading...')
         py5_process.terminate()
         station_key = sel_station
         py5_process = multiprocessing.Process(
             target = run_py5,
-            args = (travel_time_seconds,),
+            args = (travel_time_seconds,)
         )
         py5_process.start()
         label.configure(text = f'Showing {sel_direction} train to {sel_station}.')
